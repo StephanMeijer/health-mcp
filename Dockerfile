@@ -10,7 +10,7 @@ RUN pnpm build
 
 # rust-toolchain.toml (copied in by COPY . .) picks the compiler; this tag only provides rustup and the OS.
 # Keep it at the toml's version so the build doesn't download a second toolchain.
-FROM rust:1.99.1-slim-bookworm AS build
+FROM rust:1.100.0-slim-bookworm AS build
 WORKDIR /src
 COPY . .
 # Migrations are embedded at compile time (sqlx::migrate!), so no DB is needed to build.
