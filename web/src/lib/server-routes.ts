@@ -7,7 +7,7 @@ import { toast } from 'svelte-sonner';
 const BASE = '/app';
 
 export const meUrl = `${BASE}/me`;
-export const logoutUrl = `${BASE}/logout`;
+const logoutUrl = `${BASE}/logout`;
 
 /** The login page, returning to `next` (a path inside the app) afterwards. */
 export function loginUrl(next?: string): string {
