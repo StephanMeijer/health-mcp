@@ -435,7 +435,7 @@ mod tests {
 
     fn verifier(aud: &str) -> Arc<auth::Verifier> {
         let mut k = Jwk::from_encoding_key(
-            &EncodingKey::from_secret(SECRET.as_bytes()),
+            &EncodingKey::from_secret(SECRET.as_bytes()).unwrap(),
             jsonwebtoken::Algorithm::HS256,
         )
         .unwrap();
@@ -458,7 +458,7 @@ mod tests {
         let claims = serde_json::json!({"iss": ISS, "aud": aud, "sub": "alice", "exp": now + 300});
         format!(
             "Bearer {}",
-            encode(&h, &claims, &EncodingKey::from_secret(SECRET.as_bytes())).unwrap()
+            encode(&h, &claims, &EncodingKey::from_secret(SECRET.as_bytes()).unwrap()).unwrap()
         )
     }
 

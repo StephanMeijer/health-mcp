@@ -240,7 +240,7 @@ mod tests {
 
     fn verifier() -> Verifier {
         let k = jsonwebtoken::jwk::Jwk::from_encoding_key(
-            &EncodingKey::from_secret(SECRET.as_bytes()),
+            &EncodingKey::from_secret(SECRET.as_bytes()).unwrap(),
             jsonwebtoken::Algorithm::HS256,
         )
         .unwrap();
@@ -259,7 +259,7 @@ mod tests {
         let mut h = Header::new(jsonwebtoken::Algorithm::HS256);
         h.typ = Some(typ.into());
         h.kid = Some("k1".into());
-        encode(&h, &claims, &EncodingKey::from_secret(SECRET.as_bytes())).unwrap()
+        encode(&h, &claims, &EncodingKey::from_secret(SECRET.as_bytes()).unwrap()).unwrap()
     }
 
     fn claims(iss: &str, aud: &str, exp_offset: i64) -> serde_json::Value {
@@ -335,7 +335,7 @@ mod tests {
         let unknown = encode(
             &unknown_kid,
             &claims(ISS, AUD, 300),
-            &EncodingKey::from_secret(SECRET.as_bytes()),
+            &EncodingKey::from_secret(SECRET.as_bytes()).unwrap(),
         )
         .unwrap();
         let refreshing = tokio::spawn({
@@ -380,7 +380,12 @@ mod tests {
         let mut h = Header::new(jsonwebtoken::Algorithm::HS256);
         h.typ = Some("at+jwt".into());
         h.kid = Some("rotated".into());
-        let t = encode(&h, &claims(ISS, AUD, 300), &EncodingKey::from_secret(SECRET.as_bytes())).unwrap();
+        let t = encode(
+            &h,
+            &claims(ISS, AUD, 300),
+            &EncodingKey::from_secret(SECRET.as_bytes()).unwrap(),
+        )
+        .unwrap();
         (Arc::new(v), t)
     }
 

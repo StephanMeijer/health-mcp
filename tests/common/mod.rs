@@ -26,7 +26,7 @@ pub fn url(var: &str, default: &str) -> String {
 
 pub fn verifier(aud: &str) -> Arc<Verifier> {
     let mut k = Jwk::from_encoding_key(
-        &EncodingKey::from_secret(SECRET.as_bytes()),
+        &EncodingKey::from_secret(SECRET.as_bytes()).unwrap(),
         jsonwebtoken::Algorithm::HS256,
     )
     .unwrap();
@@ -51,7 +51,7 @@ pub fn token(aud: &str, who: &Person) -> String {
         c["email"] = json!(e);
         c["email_verified"] = json!(true);
     }
-    encode(&h, &c, &EncodingKey::from_secret(SECRET.as_bytes())).unwrap()
+    encode(&h, &c, &EncodingKey::from_secret(SECRET.as_bytes()).unwrap()).unwrap()
 }
 
 #[derive(Clone)]
