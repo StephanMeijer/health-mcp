@@ -2170,3 +2170,29 @@ async fn infinite_times_are_user_errors(pool: PgPool) {
         .unwrap();
     assert!(v.is_object(), "{v}");
 }
+
+/// `MUSCLE_GROUPS` and the list in `exercise_muscle_groups_check` are written out separately: a group in
+/// `MUSCLE_GROUPS` that the constraint refuses fails here, and so does a constraint that is no longer enforced. A group
+/// only in the constraint is not caught.
+#[sqlx::test(migrations = false)]
+async fn muscle_groups_match_the_check(pool: PgPool) {
+    let app = app(pool).await;
+    for (name, field) in [
+        ("All primary", "muscle_groups"),
+        ("All secondary", "secondary_muscle_groups"),
+    ] {
+        setup::exercise_create(&app, ME, a(json!({"name": name, field: setup::MUSCLE_GROUPS})))
+            .await
+            .unwrap_or_else(|e| panic!("{field}: {e}"));
+    }
+    // The constraint is still there: without it the loop above would prove nothing.
+    let refused =
+        sqlx::query("INSERT INTO gym.exercise (owner_sub, name, muscle_groups) VALUES ($1, 'x', '{not_a_group}')")
+            .bind(ME)
+            .execute(&app.pool)
+            .await
+            .unwrap_err();
+    let refused = refused.as_database_error().expect("a database error");
+    assert_eq!(refused.code().as_deref(), Some("23514"), "{refused}");
+    assert_eq!(refused.constraint(), Some("exercise_muscle_groups_check"));
+}
