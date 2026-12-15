@@ -141,8 +141,10 @@
 
 <a
 	href={resolve('/workouts')}
-	class="mb-2 inline-block text-sm text-muted-foreground hover:underline">← All workouts</a
+	class="mb-2 inline-block text-sm text-muted-foreground hover:underline"
 >
+	← All workouts
+</a>
 {#if found.isPending}
 	<Skeleton class="mb-4 h-8 w-64" />
 	<Skeleton class="h-48 w-full" />
@@ -165,9 +167,9 @@
 			{#if canWrite}
 				<Button variant="outline" onclick={() => openEdit(w)}>Edit workout</Button>
 				{#if !w.finished_at}
-					<Button onclick={() => finish.mutate({})} disabled={finish.isPending}
-						>Finish workout</Button
-					>
+					<Button onclick={() => finish.mutate({})} disabled={finish.isPending}>
+						Finish workout
+					</Button>
 				{/if}
 			{/if}
 		{/snippet}
@@ -176,9 +178,9 @@
 		{#if !w.finished_at}<Badge>In progress</Badge>{/if}
 		{#if w.time_estimated}<Badge variant="outline">Times are estimates</Badge>{/if}
 		{#if w.finish_reason === 'stale'}<Badge variant="outline">Finished automatically</Badge>{/if}
-		{#if w.finish_reason === 'superseded'}<Badge variant="outline"
-				>Finished when the next one started</Badge
-			>{/if}
+		{#if w.finish_reason === 'superseded'}<Badge variant="outline">
+				Finished when the next one started
+			</Badge>{/if}
 	</div>
 	<ReadOnlyNote domain="gym" />
 	{#if w.notes}<p class="mb-6 max-w-2xl text-sm whitespace-pre-line">{w.notes}</p>{/if}
@@ -202,9 +204,9 @@
 							bulkValue = '';
 						}}
 					>
-						<Select.Trigger id="bulk-field" class="w-36"
-							>{BULK_FIELDS.find((f) => f.field === bulkField)?.label}</Select.Trigger
-						>
+						<Select.Trigger id="bulk-field" class="w-36">
+							{BULK_FIELDS.find((f) => f.field === bulkField)?.label}
+						</Select.Trigger>
 						<Select.Content>
 							{#each BULK_FIELDS as f (f.field)}<Select.Item
 									value={f.field}
@@ -217,9 +219,9 @@
 					<Label for="bulk-value">New value</Label>
 					{#if bulkField === 'set_type'}
 						<Select.Root type="single" bind:value={bulkValue}>
-							<Select.Trigger id="bulk-value" class="w-36"
-								>{bulkValue ? setTypeLabel(bulkValue as never) : 'Choose'}</Select.Trigger
-							>
+							<Select.Trigger id="bulk-value" class="w-36">
+								{bulkValue ? setTypeLabel(bulkValue as never) : 'Choose'}
+							</Select.Trigger>
 							<Select.Content>
 								{#each SET_TYPES as t (t.value)}<Select.Item
 										value={t.value}
@@ -235,8 +237,10 @@
 					onclick={changeSelected}
 					disabled={!bulkArgsNow ||
 						(bulkField === 'set_type' && !bulkValue) ||
-						changeMany.isPending}>Change selected</Button
+						changeMany.isPending}
 				>
+					Change selected
+				</Button>
 				<ConfirmDelete
 					label="Delete selected"
 					description="{selectedIds.length} {selectedIds.length === 1
@@ -258,9 +262,9 @@
 			/>
 		{:else}
 			<details open class="group grid gap-4">
-				<summary class="cursor-pointer text-lg font-semibold marker:text-muted-foreground"
-					>Overview</summary
-				>
+				<summary class="cursor-pointer text-lg font-semibold marker:text-muted-foreground">
+					Overview
+				</summary>
 				<div class="mt-4"><WorkoutCharts workout={w} /></div>
 			</details>
 			{#each w.exercises as ex (ex.exercise_id)}
@@ -268,8 +272,10 @@
 					<h2 id="ex-{ex.exercise_id}" class="font-semibold">
 						<a
 							class="hover:underline"
-							href={resolve('/exercises/[id]', { id: String(ex.exercise_id) })}>{ex.exercise}</a
+							href={resolve('/exercises/[id]', { id: String(ex.exercise_id) })}
 						>
+							{ex.exercise}
+						</a>
 					</h2>
 					<ul class="divide-y">
 						{#each ex.sets as s (s.set_id)}
@@ -356,18 +362,17 @@
 				{#if startMoved}
 					<div class="flex items-center gap-2">
 						<Checkbox id="w-shift" bind:checked={form.shift_sets} />
-						<Label for="w-shift" class="font-normal"
-							>Move the sets along (and the finish), keeping their spacing</Label
-						>
+						<Label for="w-shift" class="font-normal">
+							Move the sets along (and the finish), keeping their spacing
+						</Label>
 					</div>
 				{/if}
 				<div class="grid gap-2">
 					<Label for="w-gym">Gym</Label>
 					<Select.Root type="single" bind:value={form.gym}>
-						<Select.Trigger id="w-gym" class="w-full"
-							>{gyms.data?.find((g) => String(g.id) === form?.gym)?.name ??
-								workout?.gym.name}</Select.Trigger
-						>
+						<Select.Trigger id="w-gym" class="w-full">
+							{gyms.data?.find((g) => String(g.id) === form?.gym)?.name ?? workout?.gym.name}
+						</Select.Trigger>
 						<Select.Content>
 							{#each gyms.data ?? [] as g (g.id)}<Select.Item
 									value={String(g.id)}

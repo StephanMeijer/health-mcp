@@ -66,8 +66,9 @@
 					disabled={resolve.isPending}
 					onclick={() =>
 						resolve.mutate({ thread_id: thread.thread_id, resolved: !thread.resolved })}
-					>{thread.resolved ? 'Reopen' : 'Resolve'}</Button
 				>
+					{thread.resolved ? 'Reopen' : 'Resolve'}
+				</Button>
 			{/if}
 		</header>
 	{/if}
@@ -105,8 +106,10 @@
 									onclick={() => {
 										draft = c.body ?? '';
 										editing = c.id;
-									}}>Edit</Button
+									}}
 								>
+									Edit
+								</Button>
 							{/if}
 							<ConfirmDelete
 								label="Delete comment"

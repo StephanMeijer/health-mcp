@@ -113,8 +113,10 @@
 				type="button"
 				variant="ghost"
 				disabled={!dirty}
-				onclick={() => Object.assign(form, settingsForm(settings))}>Undo changes</Button
+				onclick={() => Object.assign(form, settingsForm(settings))}
 			>
+				Undo changes
+			</Button>
 		</div>
 	{/if}
 </form>

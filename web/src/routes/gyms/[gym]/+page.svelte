@@ -47,9 +47,9 @@
 	}
 </script>
 
-<a href={resolve('/gyms')} class="mb-2 inline-block text-sm text-muted-foreground hover:underline"
-	>← All gyms</a
->
+<a href={resolve('/gyms')} class="mb-2 inline-block text-sm text-muted-foreground hover:underline">
+	← All gyms
+</a>
 {#if gym.isPending}
 	<Skeleton class="mb-4 h-8 w-64" />
 	<Skeleton class="h-32 w-full" />

@@ -74,13 +74,13 @@
 <div class="mb-4 grid gap-1.5">
 	<Label for="range">Period</Label>
 	<Select.Root type="single" bind:value={days}>
-		<Select.Trigger id="range" class="w-40"
-			>{RANGES.find((r) => r.value === days)?.label}</Select.Trigger
-		>
+		<Select.Trigger id="range" class="w-40">
+			{RANGES.find((r) => r.value === days)?.label}
+		</Select.Trigger>
 		<Select.Content>
-			{#each RANGES as r (r.value)}<Select.Item value={r.value} label={r.label}
-					>{r.label}</Select.Item
-				>{/each}
+			{#each RANGES as r (r.value)}<Select.Item value={r.value} label={r.label}>
+					{r.label}
+				</Select.Item>{/each}
 		</Select.Content>
 	</Select.Root>
 </div>
@@ -119,18 +119,18 @@
 					<Table.Cell class="text-right tabular-nums">{num(s.hours)} h</Table.Cell>
 					<Table.Cell><StageBar split={s.stage_seconds} /></Table.Cell>
 					<Table.Cell>
-						<Badge variant={s.source === 'manual' ? 'secondary' : 'outline'}
-							>{SOURCE_LABEL[s.source]}</Badge
-						>
+						<Badge variant={s.source === 'manual' ? 'secondary' : 'outline'}>
+							{SOURCE_LABEL[s.source]}
+						</Badge>
 					</Table.Cell>
 					<Table.Cell class="max-w-xs truncate text-muted-foreground">{s.note ?? ''}</Table.Cell>
 					{#if canWrite}
 						<Table.Cell class="text-right">
 							{#if s.source === 'manual'}
 								<div class="flex justify-end gap-1">
-									<Button variant="ghost" size="sm" onclick={() => (form = { session: s })}
-										>Edit</Button
-									>
+									<Button variant="ghost" size="sm" onclick={() => (form = { session: s })}>
+										Edit
+									</Button>
 									<ConfirmDelete
 										label="Delete sleep"
 										description="The night of {day(
@@ -140,9 +140,9 @@
 									/>
 								</div>
 							{:else}
-								<span class="text-xs text-muted-foreground" title="Change it where it came from"
-									>Read-only</span
-								>
+								<span class="text-xs text-muted-foreground" title="Change it where it came from">
+									Read-only
+								</span>
 							{/if}
 						</Table.Cell>
 					{/if}

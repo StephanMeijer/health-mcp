@@ -172,8 +172,9 @@
 	<div class="rounded-lg border border-l-4 bg-card p-3" style:border-left-color="var(--{color})">
 		<p class="text-xs text-muted-foreground">{title}</p>
 		<p class="text-2xl font-semibold tabular-nums">
-			{value}{#if unit}<span class="ml-1 text-sm font-normal text-muted-foreground">{unit}</span
-				>{/if}
+			{value}{#if unit}<span class="ml-1 text-sm font-normal text-muted-foreground">
+					{unit}
+				</span>{/if}
 		</p>
 		<p class="truncate text-xs text-muted-foreground" title={sub}>{sub}</p>
 	</div>
@@ -256,9 +257,9 @@
 					{#if !vitals}
 						Heart rate is part of the vitals, which this logbook doesn't share with you.
 					{:else if heart.isError}
-						<span class="text-destructive"
-							>Heart rate could not be loaded: {heart.error.message}</span
-						>
+						<span class="text-destructive">
+							Heart rate could not be loaded: {heart.error.message}
+						</span>
 					{:else if !rows.length}
 						No heart rate was recorded during this workout.
 					{:else}

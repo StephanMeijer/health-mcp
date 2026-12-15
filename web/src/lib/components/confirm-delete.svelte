@@ -14,9 +14,9 @@
 </script>
 
 <AlertDialog.Root>
-	<AlertDialog.Trigger class={buttonVariants({ variant: 'ghost', size: 'sm' })}
-		>{label}</AlertDialog.Trigger
-	>
+	<AlertDialog.Trigger class={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+		{label}
+	</AlertDialog.Trigger>
 	<AlertDialog.Content>
 		<AlertDialog.Header>
 			<AlertDialog.Title>{label}?</AlertDialog.Title>

@@ -91,14 +91,17 @@
 					<Table.Cell class="text-right tabular-nums">
 						{n.severity === null ? '–' : `${n.severity}/10`}
 					</Table.Cell>
-					<Table.Cell class="max-w-xs whitespace-normal text-muted-foreground">{n.notes}</Table.Cell
-					>
+					<Table.Cell class="max-w-xs whitespace-normal text-muted-foreground">
+						{n.notes}
+					</Table.Cell>
 					<Table.Cell class="tabular-nums">
 						{#if n.workout_id !== null}
 							<a
 								class="underline-offset-4 hover:underline"
-								href={resolve('/workouts/[id]', { id: String(n.workout_id) })}>#{n.workout_id}</a
+								href={resolve('/workouts/[id]', { id: String(n.workout_id) })}
 							>
+								#{n.workout_id}
+							</a>
 						{/if}
 					</Table.Cell>
 					{#if !readonly}

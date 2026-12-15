@@ -86,9 +86,9 @@
 			{#each gyms.data as g (g.id)}
 				<Table.Row>
 					<Table.Cell class="font-medium">
-						<a class="hover:underline" href={resolve('/gyms/[gym]', { gym: String(g.id) })}
-							>{g.name}</a
-						>
+						<a class="hover:underline" href={resolve('/gyms/[gym]', { gym: String(g.id) })}>
+							{g.name}
+						</a>
 					</Table.Cell>
 					<Table.Cell class="text-muted-foreground">{g.aliases.join(', ')}</Table.Cell>
 					<Table.Cell class="text-right tabular-nums">{when(g.last_workout_at)}</Table.Cell>

@@ -78,12 +78,13 @@
 					<a
 						class={buttonVariants({ variant: canWrite ? 'outline' : 'default' })}
 						href={resolve('/workouts/[id]', { id: String(open.workout_id) })}
-						>{canWrite ? 'Continue workout' : 'Open workout'}</a
 					>
+						{canWrite ? 'Continue workout' : 'Open workout'}
+					</a>
 					{#if canWrite}
-						<Button onclick={() => finish.mutate({})} disabled={finish.isPending}
-							>Finish workout</Button
-						>
+						<Button onclick={() => finish.mutate({})} disabled={finish.isPending}>
+							Finish workout
+						</Button>
 					{/if}
 				</div>
 			</div>
@@ -109,10 +110,9 @@
 					<div class="grid gap-1.5">
 						<Label for="start-gym">{open ? 'Or start at' : 'Start a workout at'}</Label>
 						<Select.Root type="single" value={gym} onValueChange={(v) => (chosen = v)}>
-							<Select.Trigger id="start-gym" class="w-56 max-w-full"
-								>{gyms.data?.find((g) => String(g.id) === gym)?.name ??
-									'Choose a gym'}</Select.Trigger
-							>
+							<Select.Trigger id="start-gym" class="w-56 max-w-full">
+								{gyms.data?.find((g) => String(g.id) === gym)?.name ?? 'Choose a gym'}
+							</Select.Trigger>
 							<Select.Content>
 								{#each gyms.data ?? [] as g (g.id)}<Select.Item
 										value={String(g.id)}
@@ -132,9 +132,9 @@
 						keep it going.
 					</p>
 					<div class="flex flex-wrap gap-2">
-						<Button onclick={() => begin(true)} disabled={start.isPending}
-							>Finish it and start here</Button
-						>
+						<Button onclick={() => begin(true)} disabled={start.isPending}>
+							Finish it and start here
+						</Button>
 						<Button variant="ghost" onclick={() => (clash = null)}>Keep it open</Button>
 					</div>
 				</div>

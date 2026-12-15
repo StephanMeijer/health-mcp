@@ -100,13 +100,13 @@
 		<div class="grid gap-1.5">
 			<Label for="range">Period</Label>
 			<Select.Root type="single" bind:value={days}>
-				<Select.Trigger id="range" class="w-40"
-					>{RANGES.find((r) => r.value === days)?.label}</Select.Trigger
-				>
+				<Select.Trigger id="range" class="w-40">
+					{RANGES.find((r) => r.value === days)?.label}
+				</Select.Trigger>
 				<Select.Content>
-					{#each RANGES as r (r.value)}<Select.Item value={r.value} label={r.label}
-							>{r.label}</Select.Item
-						>{/each}
+					{#each RANGES as r (r.value)}<Select.Item value={r.value} label={r.label}>
+							{r.label}
+						</Select.Item>{/each}
 				</Select.Content>
 			</Select.Root>
 		</div>

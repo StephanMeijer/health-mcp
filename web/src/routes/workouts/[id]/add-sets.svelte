@@ -64,9 +64,9 @@
 				{#each rows as row, i (i)}
 					{@const id = `new-set-${i}`}
 					<li class="grid grid-cols-2 items-end gap-2 border-b pb-3 sm:flex sm:flex-wrap">
-						<span class="col-span-2 text-sm text-muted-foreground sm:w-12 sm:self-center"
-							>Set {i + 1}</span
-						>
+						<span class="col-span-2 text-sm text-muted-foreground sm:w-12 sm:self-center">
+							Set {i + 1}
+						</span>
 						{#if cardio}
 							<div class="grid gap-1.5">
 								<Label for="{id}-duration">Duration (min)</Label>
@@ -129,9 +129,9 @@
 						<div class="grid gap-1.5">
 							<Label for="{id}-type">Set type</Label>
 							<Select.Root type="single" bind:value={row.set_type}>
-								<Select.Trigger id="{id}-type" class="w-full sm:w-32"
-									>{setTypeLabel(row.set_type)}</Select.Trigger
-								>
+								<Select.Trigger id="{id}-type" class="w-full sm:w-32">
+									{setTypeLabel(row.set_type)}
+								</Select.Trigger>
 								<Select.Content>
 									{#each SET_TYPES as t (t.value)}<Select.Item
 											value={t.value}
@@ -151,8 +151,10 @@
 								variant="ghost"
 								size="sm"
 								aria-label="Remove set {i + 1}"
-								onclick={() => rows.splice(i, 1)}>Remove</Button
+								onclick={() => rows.splice(i, 1)}
 							>
+								Remove
+							</Button>
 						{/if}
 					</li>
 				{/each}
@@ -161,22 +163,24 @@
 				<Button
 					variant="outline"
 					disabled={rows.length >= 50}
-					onclick={() => rows.push(newSet(rows.at(-1)))}>Add another set</Button
+					onclick={() => rows.push(newSet(rows.at(-1)))}
 				>
+					Add another set
+				</Button>
 				{#if !cardio}
 					<div class="flex items-center gap-2">
 						<Checkbox id="new-sets-unilateral" bind:checked={unilateral} />
-						<Label for="new-sets-unilateral" class="font-normal"
-							>One side at a time (reps per side)</Label
-						>
+						<Label for="new-sets-unilateral" class="font-normal">
+							One side at a time (reps per side)
+						</Label>
 					</div>
 				{/if}
 			</div>
 			{#if problem}<p class="text-sm text-destructive" role="alert">{problem}</p>{/if}
 			<div>
-				<Button type="submit" disabled={busy}
-					>{rows.length === 1 ? 'Add set' : `Add ${rows.length} sets`}</Button
-				>
+				<Button type="submit" disabled={busy}>
+					{rows.length === 1 ? 'Add set' : `Add ${rows.length} sets`}
+				</Button>
 			</div>
 		</form>
 	{/if}

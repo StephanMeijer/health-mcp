@@ -48,8 +48,10 @@
 
 <a
 	href={resolve('/exercises')}
-	class="mb-2 inline-block text-sm text-muted-foreground hover:underline">← All exercises</a
+	class="mb-2 inline-block text-sm text-muted-foreground hover:underline"
 >
+	← All exercises
+</a>
 {#if found.isPending}
 	<Skeleton class="mb-4 h-8 w-64" />
 	<Skeleton class="h-64 w-full" />
@@ -113,13 +115,15 @@
 							<li class="grid gap-1.5 p-3">
 								<a
 									class="font-medium hover:underline"
-									href={resolve('/exercises/[id]', { id: String(alt.id) })}>{alt.name}</a
+									href={resolve('/exercises/[id]', { id: String(alt.id) })}
 								>
+									{alt.name}
+								</a>
 								<div class="flex flex-wrap gap-1">
 									{#each alt.shared_muscle_groups as m (m)}<Badge>{muscleLabel(m)}</Badge>{/each}
-									{#each alt.shared_secondary as m (m)}<Badge variant="outline"
-											>{muscleLabel(m)}</Badge
-										>{/each}
+									{#each alt.shared_secondary as m (m)}<Badge variant="outline">
+											{muscleLabel(m)}
+										</Badge>{/each}
 								</div>
 								<p class="text-sm text-muted-foreground">{alt.equipment || 'Bodyweight'}</p>
 							</li>

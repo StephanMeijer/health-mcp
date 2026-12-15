@@ -81,8 +81,10 @@
 				onclick={() => {
 					past = { gym: '', start: '', end: '', notes: '', estimated: false };
 					pastOpen = true;
-				}}>Add past workout</Button
+				}}
 			>
+				Add past workout
+			</Button>
 		{/if}
 	{/snippet}
 </PageHeader>
@@ -93,11 +95,11 @@
 	<div class="grid gap-1.5">
 		<Label for="filter-gym">Gym</Label>
 		<Select.Root type="single" bind:value={gym}>
-			<Select.Trigger id="filter-gym" class="w-48"
-				>{gym === ALL
+			<Select.Trigger id="filter-gym" class="w-48">
+				{gym === ALL
 					? 'All gyms'
-					: (gyms.data?.find((g) => String(g.id) === gym)?.name ?? 'All gyms')}</Select.Trigger
-			>
+					: (gyms.data?.find((g) => String(g.id) === gym)?.name ?? 'All gyms')}
+			</Select.Trigger>
 			<Select.Content>
 				<Select.Item value={ALL} label="All gyms" />
 				{#each gyms.data ?? [] as g (g.id)}<Select.Item
@@ -138,18 +140,17 @@
 	<Dialog.Content>
 		<Dialog.Header>
 			<Dialog.Title>Add past workout</Dialog.Title>
-			<Dialog.Description
-				>A session you forgot to log. Add its sets on the next page.</Dialog.Description
-			>
+			<Dialog.Description>
+				A session you forgot to log. Add its sets on the next page.
+			</Dialog.Description>
 		</Dialog.Header>
 		<form class="grid gap-4" onsubmit={submitPast}>
 			<div class="grid gap-2">
 				<Label for="past-gym">Gym</Label>
 				<Select.Root type="single" bind:value={past.gym}>
-					<Select.Trigger id="past-gym" class="w-full"
-						>{gyms.data?.find((g) => String(g.id) === past.gym)?.name ??
-							'Choose a gym'}</Select.Trigger
-					>
+					<Select.Trigger id="past-gym" class="w-full">
+						{gyms.data?.find((g) => String(g.id) === past.gym)?.name ?? 'Choose a gym'}
+					</Select.Trigger>
 					<Select.Content>
 						{#each gyms.data ?? [] as g (g.id)}<Select.Item
 								value={String(g.id)}
@@ -187,9 +188,9 @@
 				<Label for="past-estimated" class="font-normal">The times are estimates</Label>
 			</div>
 			<Dialog.Footer>
-				<Button type="submit" disabled={addPast.isPending || !past.gym || pastInvalid}
-					>Add workout</Button
-				>
+				<Button type="submit" disabled={addPast.isPending || !past.gym || pastInvalid}>
+					Add workout
+				</Button>
 			</Dialog.Footer>
 		</form>
 	</Dialog.Content>

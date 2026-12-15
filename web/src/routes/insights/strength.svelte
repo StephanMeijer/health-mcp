@@ -93,35 +93,35 @@
 		<Select.Root type="single" bind:value={metric}>
 			<Select.Trigger id="metric" class="w-full">{m.label}</Select.Trigger>
 			<Select.Content>
-				{#each METRICS as x (x.value)}<Select.Item value={x.value} label={x.label}
-						>{x.label}</Select.Item
-					>{/each}
+				{#each METRICS as x (x.value)}<Select.Item value={x.value} label={x.label}>
+						{x.label}
+					</Select.Item>{/each}
 			</Select.Content>
 		</Select.Root>
 	</div>
 	<div class="grid gap-2">
 		<Label for="bucket">Points</Label>
 		<Select.Root type="single" bind:value={bucket}>
-			<Select.Trigger id="bucket" class="w-full"
-				>{BUCKETS.find((b) => b.value === bucket)?.label}</Select.Trigger
-			>
+			<Select.Trigger id="bucket" class="w-full">
+				{BUCKETS.find((b) => b.value === bucket)?.label}
+			</Select.Trigger>
 			<Select.Content>
-				{#each BUCKETS as b (b.value)}<Select.Item value={b.value} label={b.label}
-						>{b.label}</Select.Item
-					>{/each}
+				{#each BUCKETS as b (b.value)}<Select.Item value={b.value} label={b.label}>
+						{b.label}
+					</Select.Item>{/each}
 			</Select.Content>
 		</Select.Root>
 	</div>
 	<div class="grid gap-2">
 		<Label for="range">Period</Label>
 		<Select.Root type="single" bind:value={range}>
-			<Select.Trigger id="range" class="w-full"
-				>{RANGES.find((r) => r.value === range)?.label}</Select.Trigger
-			>
+			<Select.Trigger id="range" class="w-full">
+				{RANGES.find((r) => r.value === range)?.label}
+			</Select.Trigger>
 			<Select.Content>
-				{#each RANGES as r (r.value)}<Select.Item value={r.value} label={r.label}
-						>{r.label}</Select.Item
-					>{/each}
+				{#each RANGES as r (r.value)}<Select.Item value={r.value} label={r.label}>
+						{r.label}
+					</Select.Item>{/each}
 			</Select.Content>
 		</Select.Root>
 	</div>
@@ -187,14 +187,15 @@
 						<Table.Cell class="text-muted-foreground">{setupName(r)}</Table.Cell>
 						<Table.Cell>
 							{#if r.heaviest_set}
-								<span class="tabular-nums"
-									>{num(r.heaviest_set.weight_kg)} kg × {r.heaviest_set.reps}</span
-								>
+								<span class="tabular-nums">
+									{num(r.heaviest_set.weight_kg)} kg × {r.heaviest_set.reps}
+								</span>
 								<a
 									href={resolve('/workouts/[id]', { id: String(r.heaviest_set.workout_id) })}
 									class="block text-xs text-muted-foreground hover:underline"
-									>{date(r.heaviest_set.performed_at)}</a
 								>
+									{date(r.heaviest_set.performed_at)}
+								</a>
 							{:else}–{/if}
 						</Table.Cell>
 						<Table.Cell>
@@ -203,10 +204,11 @@
 								<a
 									href={resolve('/workouts/[id]', { id: String(r.best_e1rm.workout_id) })}
 									class="block text-xs text-muted-foreground hover:underline"
-									>{num(r.best_e1rm.weight_kg)} kg × {r.best_e1rm.reps}, {date(
-										r.best_e1rm.performed_at
-									)}</a
 								>
+									{num(r.best_e1rm.weight_kg)} kg × {r.best_e1rm.reps}, {date(
+										r.best_e1rm.performed_at
+									)}
+								</a>
 							{:else}–{/if}
 						</Table.Cell>
 						<Table.Cell>
@@ -215,8 +217,9 @@
 								<a
 									href={resolve('/workouts/[id]', { id: String(r.best_volume_workout.workout_id) })}
 									class="block text-xs text-muted-foreground hover:underline"
-									>{date(r.best_volume_workout.date)}</a
 								>
+									{date(r.best_volume_workout.date)}
+								</a>
 							{:else}–{/if}
 						</Table.Cell>
 					</Table.Row>

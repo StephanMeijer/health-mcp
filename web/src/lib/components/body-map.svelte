@@ -99,9 +99,9 @@
 		</span>
 	{/each}
 	<span class="flex items-center gap-1.5">
-		<svg class="size-3" aria-hidden="true"
-			><circle cx="6" cy="6" r="5" class="fill-none stroke-destructive" stroke-width="2" /></svg
-		>
+		<svg class="size-3" aria-hidden="true">
+			<circle cx="6" cy="6" r="5" class="fill-none stroke-destructive" stroke-width="2" />
+		</svg>
 		Sore
 	</span>
 </div>
@@ -110,11 +110,13 @@
 	<summary class="cursor-pointer text-muted-foreground">Show as a table</summary>
 	<table class="mt-2 w-full text-left">
 		<thead>
-			<tr class="border-b"
-				><th class="py-1 font-medium">Muscle</th><th class="font-medium">Sets</th><th
-					class="font-medium">Sore</th
-				></tr
-			>
+			<tr class="border-b">
+				<th class="py-1 font-medium">Muscle</th><th class="font-medium">Sets</th><th
+					class="font-medium"
+				>
+					Sore
+				</th>
+			</tr>
 		</thead>
 		<tbody>
 			{#each MUSCLE_GROUPS as m (m)}

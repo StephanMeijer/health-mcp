@@ -56,9 +56,9 @@
 			<Card.Header>
 				<Card.Title>Account</Card.Title>
 				<Card.Description>
-					Signed in as <b class="text-foreground"
-						>{logbook.me?.email ?? 'an account without email'}</b
-					>.
+					Signed in as <b class="text-foreground">
+						{logbook.me?.email ?? 'an account without email'}
+					</b>.
 				</Card.Description>
 			</Card.Header>
 			<Card.Footer>
