@@ -13,7 +13,7 @@
 	import SleepForm from '#lib/components/vitals/sleep-form.svelte';
 	import StageBar from '#lib/components/vitals/stage-bar.svelte';
 	import { toolMutation, toolQuery } from '#lib/api/query.svelte.js';
-	import { sessions, type SleepList, type SleepSession } from '#lib/api/results.js';
+	import type { SleepList, SleepSession } from '#lib/api/results.js';
 	import type { SleepAddArgs } from '#lib/api/tools.gen.js';
 	import { logbook } from '#lib/logbook.svelte.js';
 	import { RANGES, SOURCE_LABEL, daysAgo, num } from '#lib/vitals.js';
@@ -22,13 +22,13 @@
 	let from = $derived(daysAgo(Number(days)));
 	let canWrite = $derived(logbook.canWrite('vitals'));
 
-	const list = toolQuery<unknown, 'sleep_list'>('sleep_list', () => ({
+	const list = toolQuery<SleepList, 'sleep_list'>('sleep_list', () => ({
 		from,
 		include_stages: false
 	}));
-	let nights = $derived(sessions(list.data).toReversed());
+	let nights = $derived((list.data?.sessions ?? []).toReversed());
 	// sleep_list keeps the oldest 1000 sessions of the period and says so with `truncated`.
-	let truncated = $derived((list.data as SleepList | undefined)?.truncated === true);
+	let truncated = $derived(list.data?.truncated === true);
 
 	const invalidate: ['sleep_list', 'summary'] = ['sleep_list', 'summary'];
 	const add = toolMutation('sleep_add', { invalidate, success: 'Sleep logged' });
