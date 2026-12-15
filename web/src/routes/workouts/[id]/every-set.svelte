@@ -42,9 +42,9 @@
 								? 'border-dashed border-[var(--c)] bg-[color-mix(in_oklab,var(--c)_8%,transparent)] text-muted-foreground'
 								: 'border-[var(--c)] bg-[color-mix(in_oklab,var(--c)_28%,transparent)]'}"
 						>
-							{chipText(s)}{#if off}<span class="ml-1 font-normal text-muted-foreground"
-									>{setTypeLabel(s.set_type).toLowerCase()}</span
-								>{/if}
+							{chipText(s)}{#if off}<span class="ml-1 font-normal text-muted-foreground">
+									{setTypeLabel(s.set_type).toLowerCase()}
+								</span>{/if}
 						</button>
 					</li>
 				{/each}

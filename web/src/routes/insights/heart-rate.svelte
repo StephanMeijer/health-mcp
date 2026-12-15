@@ -179,23 +179,29 @@
 							}}
 						/>
 					</div>
-					<Button variant="outline" onclick={() => zoom(1 / 4)} disabled={span <= MIN_SPAN}
-						>Zoom in</Button
+					<Button variant="outline" onclick={() => zoom(1 / 4)} disabled={span <= MIN_SPAN}>
+						Zoom in
+					</Button>
+					<Button
+						variant="outline"
+						onclick={() => zoom(4)}
+						disabled={span >= bounds[1] - bounds[0]}
 					>
-					<Button variant="outline" onclick={() => zoom(4)} disabled={span >= bounds[1] - bounds[0]}
-						>Zoom out</Button
-					>
-					<Button variant="outline" onclick={() => pan(-1 / 2)} disabled={view[0] <= bounds[0]}
-						>Earlier</Button
-					>
-					<Button variant="outline" onclick={() => pan(1 / 2)} disabled={view[1] >= bounds[1]}
-						>Later</Button
-					>
+						Zoom out
+					</Button>
+					<Button variant="outline" onclick={() => pan(-1 / 2)} disabled={view[0] <= bounds[0]}>
+						Earlier
+					</Button>
+					<Button variant="outline" onclick={() => pan(1 / 2)} disabled={view[1] >= bounds[1]}>
+						Later
+					</Button>
 					<Button
 						variant="ghost"
 						onclick={() => (view = bounds)}
-						disabled={span >= bounds[1] - bounds[0]}>Whole day</Button
+						disabled={span >= bounds[1] - bounds[0]}
 					>
+						Whole day
+					</Button>
 				</div>
 				<p class="text-sm text-muted-foreground tabular-nums" aria-live="polite">
 					{span >= bounds[1] - bounds[0] ? 'Whole day' : `${time(view[0])} – ${time(view[1])}`} ·

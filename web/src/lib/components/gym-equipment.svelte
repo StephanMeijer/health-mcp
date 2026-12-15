@@ -48,8 +48,10 @@
 				onclick={() => {
 					all = gym.equipment ?? '';
 					editing = true;
-				}}>Edit all</Button
+				}}
 			>
+				Edit all
+			</Button>
 		{/if}
 	</div>
 	{#if editing}

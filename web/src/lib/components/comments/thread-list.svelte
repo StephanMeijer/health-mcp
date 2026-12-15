@@ -57,8 +57,9 @@
 					class="px-0"
 					aria-expanded={showResolved}
 					onclick={() => (showResolved = !showResolved)}
-					>{showResolved ? 'Hide resolved' : `Show resolved (${resolved.length})`}</Button
 				>
+					{showResolved ? 'Hide resolved' : `Show resolved (${resolved.length})`}
+				</Button>
 			</div>
 			{#if showResolved}
 				{#each resolved as t (t.thread_id)}<ThreadView thread={t} />{/each}

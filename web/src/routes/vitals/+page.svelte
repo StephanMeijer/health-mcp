@@ -36,8 +36,10 @@
 {#snippet kindLink(info: KindInfo)}
 	<a
 		href={resolve('/vitals/[kind]', { kind: info.kind })}
-		class={buttonVariants({ variant: 'outline', size: 'sm' })}>{info.label}</a
+		class={buttonVariants({ variant: 'outline', size: 'sm' })}
 	>
+		{info.label}
+	</a>
 {/snippet}
 
 {#if summary.isPending}

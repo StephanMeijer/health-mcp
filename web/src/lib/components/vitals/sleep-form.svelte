@@ -71,9 +71,9 @@
 	<Dialog.Content class="sm:max-w-xl">
 		<Dialog.Header>
 			<Dialog.Title>{session ? 'Edit sleep' : 'Log sleep'}</Dialog.Title>
-			<Dialog.Description
-				>When you fell asleep and woke up, in your own timezone.</Dialog.Description
-			>
+			<Dialog.Description>
+				When you fell asleep and woke up, in your own timezone.
+			</Dialog.Description>
 		</Dialog.Header>
 		<form class="grid gap-4" onsubmit={submit}>
 			<div class="grid gap-3 sm:grid-cols-2">
@@ -144,8 +144,10 @@
 							variant="ghost"
 							size="sm"
 							aria-label="Remove stage {i + 1}"
-							onclick={() => stages.splice(i, 1)}>Remove</Button
+							onclick={() => stages.splice(i, 1)}
 						>
+							Remove
+						</Button>
 					</div>
 				{/each}
 				<div>
@@ -154,9 +156,9 @@
 			</fieldset>
 			<Dialog.Footer>
 				<Button type="button" variant="outline" onclick={onclose}>Cancel</Button>
-				<Button type="submit" disabled={busy || !!invalid}
-					>{session ? 'Save sleep' : 'Log sleep'}</Button
-				>
+				<Button type="submit" disabled={busy || !!invalid}>
+					{session ? 'Save sleep' : 'Log sleep'}
+				</Button>
 			</Dialog.Footer>
 		</form>
 	</Dialog.Content>

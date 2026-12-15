@@ -62,15 +62,15 @@
 				>
 					<span class="flex flex-wrap items-baseline justify-between gap-x-3">
 						<span class="font-medium">{day(w.started_at)} · {w.gym.name}</span>
-						<span class="text-sm text-muted-foreground tabular-nums"
-							>{clock(w.started_at)}–{w.finished_at ? clock(w.finished_at) : 'now'} · {w.set_count}
-							{w.set_count === 1 ? 'set' : 'sets'}</span
-						>
+						<span class="text-sm text-muted-foreground tabular-nums">
+							{clock(w.started_at)}–{w.finished_at ? clock(w.finished_at) : 'now'} · {w.set_count}
+							{w.set_count === 1 ? 'set' : 'sets'}
+						</span>
 					</span>
 					{#if w.exercises.length}
-						<span class="truncate text-sm text-muted-foreground"
-							>{w.exercises.map((e) => e.exercise).join(', ')}</span
-						>
+						<span class="truncate text-sm text-muted-foreground">
+							{w.exercises.map((e) => e.exercise).join(', ')}
+						</span>
 					{/if}
 				</a>
 			</li>
@@ -79,8 +79,8 @@
 	{#if older}
 		<div class="mt-2"><WorkoutChunk {filters} to={older} {empty} /></div>
 	{:else if list.data.length === LIMIT}
-		<Button variant="outline" class="mt-3" onclick={() => (older = list.data.at(-1)!.started_at)}
-			>Load older</Button
-		>
+		<Button variant="outline" class="mt-3" onclick={() => (older = list.data.at(-1)!.started_at)}>
+			Load older
+		</Button>
 	{/if}
 {/if}

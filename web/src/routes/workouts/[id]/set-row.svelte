@@ -100,8 +100,9 @@
 			aria-hidden="true"
 		></span>
 		<span class="font-medium tabular-nums">{setSummary(set)}</span>
-		{#if set.set_type !== 'working'}<Badge variant="outline">{setTypeLabel(set.set_type)}</Badge
-			>{/if}
+		{#if set.set_type !== 'working'}<Badge variant="outline">
+				{setTypeLabel(set.set_type)}
+			</Badge>{/if}
 		{#if details.length}
 			<span class="text-sm text-muted-foreground tabular-nums">{details.join(' · ')}</span>
 		{/if}
@@ -116,16 +117,20 @@
 				aria-label={comments
 					? `${comments} ${comments === 1 ? 'comment' : 'comments'} on set ${set.set_number}`
 					: `Comment on set ${set.set_number}`}
-				onclick={oncomments}><MessageSquareIcon aria-hidden="true" />{comments || ''}</Button
+				onclick={oncomments}
 			>
+				<MessageSquareIcon aria-hidden="true" />{comments || ''}
+			</Button>
 		{/if}
 		{#if editable}
 			<Button
 				variant="ghost"
 				size="sm"
 				aria-expanded={editing}
-				onclick={() => (editing ? (editing = false) : edit())}>{editing ? 'Close' : 'Edit'}</Button
+				onclick={() => (editing ? (editing = false) : edit())}
 			>
+				{editing ? 'Close' : 'Edit'}
+			</Button>
 		{/if}
 	</div>
 	{#if set.notes}<p class="pl-8 text-sm text-muted-foreground">{set.notes}</p>{/if}
@@ -181,9 +186,9 @@
 				<div class="grid gap-1.5">
 					<Label for="{id}-type">Set type</Label>
 					<Select.Root type="single" bind:value={form.set_type}>
-						<Select.Trigger id="{id}-type" class="w-full"
-							>{setTypeLabel(form.set_type)}</Select.Trigger
-						>
+						<Select.Trigger id="{id}-type" class="w-full">
+							{setTypeLabel(form.set_type)}
+						</Select.Trigger>
 						<Select.Content>
 							{#each SET_TYPES as t (t.value)}<Select.Item value={t.value} label={t.label} />{/each}
 						</Select.Content>
@@ -206,9 +211,9 @@
 				<div class="grid gap-1.5">
 					<Label for="{id}-basis">Weight is</Label>
 					<Select.Root type="single" bind:value={form.load_basis} disabled={!form.unilateral}>
-						<Select.Trigger id="{id}-basis" class="w-64 max-w-full"
-							>{LOAD_BASES.find((b) => b.value === form.load_basis)?.label}</Select.Trigger
-						>
+						<Select.Trigger id="{id}-basis" class="w-64 max-w-full">
+							{LOAD_BASES.find((b) => b.value === form.load_basis)?.label}
+						</Select.Trigger>
 						<Select.Content>
 							{#each LOAD_BASES as b (b.value)}<Select.Item
 									value={b.value}
@@ -223,9 +228,9 @@
 				<Textarea id="{id}-notes" rows={2} bind:value={form.notes} />
 			</div>
 			<div>
-				<Button variant="link" class="px-0" aria-expanded={more} onclick={() => (more = !more)}
-					>{more ? 'Fewer fields' : 'More: cardio fields'}</Button
-				>
+				<Button variant="link" class="px-0" aria-expanded={more} onclick={() => (more = !more)}>
+					{more ? 'Fewer fields' : 'More: cardio fields'}
+				</Button>
 			</div>
 			{#if more}
 				<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">

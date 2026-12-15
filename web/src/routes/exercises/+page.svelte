@@ -58,9 +58,9 @@
 	<div class="grid gap-2">
 		<Label for="muscle-filter">Muscle group</Label>
 		<Select.Root type="single" bind:value={muscle}>
-			<Select.Trigger id="muscle-filter" class="w-48"
-				>{muscle === ALL ? 'All muscle groups' : muscleLabel(muscle)}</Select.Trigger
-			>
+			<Select.Trigger id="muscle-filter" class="w-48">
+				{muscle === ALL ? 'All muscle groups' : muscleLabel(muscle)}
+			</Select.Trigger>
 			<Select.Content>
 				<Select.Item value={ALL}>All muscle groups</Select.Item>
 				<Select.Group>
@@ -98,8 +98,9 @@
 			hint="Exercises you log sets for show up here with the muscles they train. Add one, or let Claude create them as you log."
 		>
 			{#snippet action()}
-				{#if logbook.canWrite('gym')}<Button onclick={() => (open = true)}>New exercise</Button
-					>{/if}
+				{#if logbook.canWrite('gym')}<Button onclick={() => (open = true)}>
+						New exercise
+					</Button>{/if}
 			{/snippet}
 		</EmptyState>
 	{/if}
@@ -110,16 +111,18 @@
 				<div class="flex flex-wrap items-center gap-2">
 					<a
 						class="font-medium hover:underline"
-						href={resolve('/exercises/[id]', { id: String(e.id) })}>{e.name}</a
+						href={resolve('/exercises/[id]', { id: String(e.id) })}
 					>
+						{e.name}
+					</a>
 					<Badge variant="secondary">{e.kind === 'cardio' ? 'Cardio' : 'Strength'}</Badge>
 				</div>
 				{#if e.muscle_groups.length || e.secondary_muscle_groups.length}
 					<div class="flex flex-wrap gap-1">
 						{#each e.muscle_groups as m (m)}<Badge>{muscleLabel(m)}</Badge>{/each}
-						{#each e.secondary_muscle_groups as m (m)}<Badge variant="outline"
-								>{muscleLabel(m)}</Badge
-							>{/each}
+						{#each e.secondary_muscle_groups as m (m)}<Badge variant="outline">
+								{muscleLabel(m)}
+							</Badge>{/each}
 					</div>
 				{/if}
 				<p class="text-sm text-muted-foreground">{e.equipment || 'Bodyweight'}</p>
@@ -135,9 +138,9 @@
 	<Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
 		<Dialog.Header>
 			<Dialog.Title>New exercise</Dialog.Title>
-			<Dialog.Description
-				>Be specific enough to compare weights: “Dumbbell bench press”, not “Bench”.</Dialog.Description
-			>
+			<Dialog.Description>
+				Be specific enough to compare weights: “Dumbbell bench press”, not “Bench”.
+			</Dialog.Description>
 		</Dialog.Header>
 		{#if open}
 			<ExerciseForm

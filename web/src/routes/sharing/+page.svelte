@@ -89,15 +89,18 @@
 									respond.mutate(
 										{ invite_id: inv.invite_id, accept: true },
 										{ onSuccess: refresh }
-									)}>Accept</Button
+									)}
 							>
+								Accept
+							</Button>
 							<Button
 								size="sm"
 								variant="ghost"
 								disabled={respond.isPending}
 								onclick={() => respond.mutate({ invite_id: inv.invite_id, accept: false })}
-								>Decline</Button
 							>
+								Decline
+							</Button>
 						</div>
 					</div>
 				{/each}
@@ -165,8 +168,9 @@
 							<p class="text-sm text-muted-foreground">{levels(s)} · since {date(s.since)}</p>
 						</div>
 						<div class="flex gap-2">
-							<Button size="sm" variant="outline" onclick={() => open(s.owner)}>Open logbook</Button
-							>
+							<Button size="sm" variant="outline" onclick={() => open(s.owner)}>
+								Open logbook
+							</Button>
 							<ConfirmDelete
 								label="Leave"
 								description="You no longer see the data {s.owner} shares with you. They can invite you again."

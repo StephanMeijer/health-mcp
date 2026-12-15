@@ -198,8 +198,10 @@ WHERE set_type = 'working' AND performed_at >= '${isoDay(yearAgo)}'::date GROUP 
 								{#each soreness.unmatched as n (n.id)}
 									<li>
 										{n.location}{#if n.severity}<span
-												class="ml-1 text-muted-foreground tabular-nums">· {n.severity}/10</span
-											>{/if}
+												class="ml-1 text-muted-foreground tabular-nums"
+											>
+												· {n.severity}/10
+											</span>{/if}
 										<span class="text-muted-foreground"> · {shortDate(n.noted_at)}</span>
 									</li>
 								{/each}
