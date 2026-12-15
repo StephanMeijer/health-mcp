@@ -261,12 +261,6 @@ export interface SleepSession {
 /** sleep_list (src/tools.rs sleep_list, capped_json): `truncated` means the list was cut; narrow the range. */
 export type SleepList = { truncated: boolean; sessions: SleepSession[] };
 
-/** The sessions of a sleep_list result; also reads a bare array, the shape before the cap. */
-export function sessions(result: unknown): SleepSession[] {
-	if (Array.isArray(result)) return result as SleepSession[];
-	return (result as SleepList | null | undefined)?.sessions ?? [];
-}
-
 export type Stats = { avg_7d: number | null; avg_30d: number | null; n_30d: number };
 
 /** summary (src/tools.rs summary): per reading kind its latest row and stats of its field (Kind::fields), plus sleep. */
