@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.6](https://github.com/StephanMeijer/health-mcp/compare/v0.7.5...v0.7.6) - 2026-12-15
+
+### Added
+
+- *(web)* show a workout as the training report does: heart rate with exercise blocks, every set, zones and regions
+
+### Fixed
+
+- *(web)* say a domain is not shared instead of calling it read-only
+- *(log)* replace the invite code in logged request paths
+- *(deps)* update lettre, serde_json and url past their advisories
+- *(tools)* a reading_delete by date range locks only the chunks in that range
+
+### Other
+
+- *(deps)* bump the web group across 1 directory with 18 updates
+- *(deps)* bump rust from 1.99.1-slim-bookworm to 1.100.1-slim-bookworm
+- *(deps)* bump sqlx from 0.9.0 to 0.9.1
+- *(deps)* bump rmcp from 3.9.0 to 3.11.0
+- *(deps)* bump docker/login-action from 4.7.0 to 4.8.0
+- *(deps)* bump rust-toolchain from 1.99.1 to 1.100.1
+- *(deps)* bump jsonwebtoken from 11.1.0 to 12.0.0
+- *(deps)* bump actions/setup-node from 7.1.0 to 7.2.0
+- *(web)* type sleep_list as SleepList and drop the bare-array fallback
+- *(web)* delete the unused coming-soon component, lib index and #lib subpath
+- *(gym)* check MUSCLE_GROUPS against the exercise_muscle_groups_check constraint
+- *(spec)* name the invite and web login routes that share the request slots
+- *(deps)* bump zstd from 0.14.3 to 0.14.5
+- *(deps)* bump uuid from 1.29.0 to 1.29.3
+- *(deps)* bump EmbarkStudios/cargo-deny-action from 2.1.1 to 2.1.5
+
 ## [0.7.5](https://github.com/StephanMeijer/health-mcp/compare/v0.7.4...v0.7.5) - 2026-11-11
 
 ### Fixed
