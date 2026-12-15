@@ -108,7 +108,8 @@ pub fn app(
         .merge(invite)
         // The web app's login, logout and /app/me; the files themselves come from `web_app`.
         .merge(session::router(sessions));
-    // Only /mcp and /api: discovery and health checks never queue behind them.
+    // /mcp, /api, the invite pages and the web login share the slots: discovery, the web app's files and health
+    // checks never queue behind them.
     limits(routes, MAX_CONCURRENT_REQUESTS, REQUEST_TIMEOUT)
         .route("/.well-known/oauth-protected-resource", get(auth::metadata))
         .route("/.well-known/oauth-protected-resource/mcp", get(auth::metadata))

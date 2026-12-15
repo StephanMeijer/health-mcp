@@ -480,8 +480,9 @@ Limits (constants in the code):
 - Database pools: 10 connections for `vitals_app`, 5 for `vitals_reader`. A request that waits more than 5 s for a
   connection fails as a transient error: `/mcp` tools return a "retry" tool error, `/api/v1/tools/{name}` returns
   `503`, and so do `/api/v1/ingest` and `/api/v1/devices` (the app retries both `503` and `500`).
-- Requests: at most 16 `/mcp` and `/api` requests run at once across all users; more wait (bodies unread) until one
-  finishes. A request that takes more than 60 s, waiting included, gets `408`. Discovery and health endpoints are exempt.
+- Requests: at most 16 `/mcp`, `/api`, `/invite/*` and web login (`/app/login`, `/app/callback`, `/app/logout`,
+  `/app/me`) requests run at once across all users; more wait (bodies unread) until one finishes. A request that takes
+  more than 60 s, waiting included, gets `408`. Discovery and health endpoints and the web app's files are exempt.
 
 ## Known limits
 
