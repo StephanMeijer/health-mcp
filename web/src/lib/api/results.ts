@@ -127,11 +127,6 @@ export interface SetAddResult {
 	closed_stale: ClosedStale | null;
 }
 
-/** set_update and set_delete with set_ids (with set_id they return the Workout) (src/gym/workout.rs, touched_json). */
-export interface SetBatchResult {
-	workouts: Workout[];
-}
-
 export type Goal = 'strength' | 'hypertrophy' | 'endurance' | 'general';
 
 /** settings_get, settings_update (src/gym/setup.rs, settings_get). */

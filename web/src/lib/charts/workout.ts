@@ -11,7 +11,7 @@ export interface ExerciseInfo {
 	first_at: number | null;
 }
 
-export const CARDIO = 'Cardio';
+const CARDIO = 'Cardio';
 
 /** A theme token per region, close to the training report's colours (back blue, legs amber, cardio green). */
 export const REGION_COLOR: Record<string, string> = {
