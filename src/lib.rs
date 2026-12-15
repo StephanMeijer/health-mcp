@@ -72,6 +72,18 @@ fn limits<S: Clone + Send + Sync + 'static>(router: Router<S>, max: usize, timeo
         ))
 }
 
+/// The path as the request log shows it: an invite code is a secret in the path, so it is replaced.
+fn logged_path(path: &str) -> std::borrow::Cow<'_, str> {
+    let Some(rest) = path.strip_prefix("/invite/") else {
+        return path.into();
+    };
+    let end = rest.find('/').unwrap_or(rest.len());
+    match &rest[..end] {
+        "" | "callback" => path.into(),
+        _ => format!("/invite/…{}", &rest[end..]).into(),
+    }
+}
+
 /// All routes. `verifier` guards `/mcp`, `api_verifier` guards `/api`: each has its own audience,
 /// so MCP tokens don't work on `/api` and vice versa. `host` is the only allowed `Host` for `/mcp`. `web` is the
 /// web app ([`web_app`]).
@@ -118,11 +130,12 @@ pub fn app(
         )
         .merge(web.with_state(()))
         // Outermost, so rejected requests (401, 408, 413) are logged too. Method and path only: query strings and
-        // headers (the bearer token) never reach the log. Health checks are added after it to keep probes out.
+        // headers (the bearer token) never reach the log, and neither does an invite code (`logged_path`). Health
+        // checks are added after it to keep probes out.
         .layer(
             tower_http::trace::TraceLayer::new_for_http()
                 .make_span_with(|req: &axum::extract::Request| {
-                    tracing::info_span!("request", method = %req.method(), path = req.uri().path())
+                    tracing::info_span!("request", method = %req.method(), path = logged_path(req.uri().path()).as_ref())
                 })
                 .on_response(tower_http::trace::DefaultOnResponse::new().level(tracing::Level::INFO)),
         )
@@ -353,20 +366,45 @@ mod tests {
             gym: Default::default(),
             share: Default::default(),
         };
-        let res = app(
+        let app = app(
             db,
             "health.example.com".into(),
             verifier(MCP),
             verifier(API),
             web_app(&dir),
-        )
-        .oneshot(Request::get("/app/workouts").body(Body::empty()).unwrap())
-        .await
-        .unwrap();
+        );
+        let res = app
+            .clone()
+            .oneshot(Request::get("/app/workouts").body(Body::empty()).unwrap())
+            .await
+            .unwrap();
         std::fs::remove_dir_all(&dir).unwrap();
         assert_eq!(res.status(), StatusCode::OK);
+        // GET on the POST-only decline route: logged like any invite request, refused before it needs the database.
+        let code = "ab".repeat(32);
+        let res = app
+            .oneshot(
+                Request::get(format!("/invite/{code}/decline"))
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::METHOD_NOT_ALLOWED);
         let log = String::from_utf8(log.0.lock().unwrap().clone()).unwrap();
         assert!(log.contains(r#"path="/app/workouts""#), "{log}");
+        assert!(log.contains(r#"path="/invite/…/decline""#), "{log}");
+        assert!(!log.contains(&code), "{log}");
+    }
+
+    #[test]
+    fn logged_path_hides_only_the_invite_code() {
+        let code = "ab".repeat(32);
+        assert_eq!(logged_path(&format!("/invite/{code}")), "/invite/…");
+        assert_eq!(logged_path(&format!("/invite/{code}/accept")), "/invite/…/accept");
+        for kept in ["/invite/callback", "/invite/", "/app/workouts", "/api/v1/invite/x"] {
+            assert_eq!(logged_path(kept), kept);
+        }
     }
 
     #[tokio::test]
