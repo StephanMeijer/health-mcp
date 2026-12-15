@@ -2171,8 +2171,9 @@ async fn infinite_times_are_user_errors(pool: PgPool) {
     assert!(v.is_object(), "{v}");
 }
 
-/// `MUSCLE_GROUPS` and the list in `exercise_muscle_groups_check` are written out separately: a group in only one of
-/// them fails here.
+/// `MUSCLE_GROUPS` and the list in `exercise_muscle_groups_check` are written out separately: a group in
+/// `MUSCLE_GROUPS` that the constraint refuses fails here, and so does a constraint that is no longer enforced. A group
+/// only in the constraint is not caught.
 #[sqlx::test(migrations = false)]
 async fn muscle_groups_match_the_check(pool: PgPool) {
     let app = app(pool).await;
